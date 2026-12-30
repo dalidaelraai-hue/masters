@@ -1318,4 +1318,29 @@ html,body{margin:0;background:#000;}
   var start=tabs.indexOf(h);
   show(start>=0?start:0);
 })();
-</script><script src="plates-a.js"></script><script src="plates-b.js"></script><script>document.querySelectorAll('img[src="plate-a.jpg"]').forEach(function(i){i.src=window.PLATE_A});document.querySelectorAll('img[src="plate-b.jpg"]').forEach(function(i){i.src=window.PLATE_B});</script></body></html>
+</script><script src="plates-a.js"></script><script src="plates-b.js"></script><script>document.querySelectorAll('img[src="plate-a.jpg"]').forEach(function(i){i.src=window.PLATE_A});document.querySelectorAll('img[src="plate-b.jpg"]').forEach(function(i){i.src=window.PLATE_B});</script>
+<script>
+/* preview tap layer: make the emblem tiles respond on the design preview.
+   The live chat lives in the platform build, not here. */
+(function(){
+  function goChat(){
+    var tabs=[].slice.call(document.querySelectorAll('.mst-tab'));
+    var chat=tabs.filter(function(t){return t.textContent.trim()==='CHAT';})[0];
+    if(chat) chat.click();
+  }
+  function name(el){ var s=el.querySelector('span'); return (s?s.textContent:el.textContent||'').trim(); }
+  document.addEventListener('click',function(e){
+    var el=e.target.closest?e.target.closest('.mst-emb,.mst-tile,.mst-m-tile,.mst-ci,.mst-cnm'):null;
+    if(!el) return;
+    var n=name(el); if(!n) return;
+    goChat();
+    var msg='<div class="mst-it-sub">'+n+'</div>'+
+      '<div class="mst-it-h">This orbit opens in the platform build. The design preview has no chat behind it.</div>';
+    var box=document.querySelector('.site-view:not(.off) .mst-thread');
+    if(box) box.innerHTML=msg;
+    var mob=document.querySelector('.site-view:not(.off) .mst-m-chat');
+    if(mob) mob.innerHTML=msg;
+  },true);
+})();
+</script>
+</body></html>
